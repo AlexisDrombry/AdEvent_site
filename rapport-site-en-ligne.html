@@ -1,0 +1,163 @@
+<title>Audit adevenements.fr</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: une colonne de lecture, chaque problème en ligne avec une pastille de gravité */
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--fg:#1d1b19;--muted:#6b655e;--line:#e2ddd5;--accent:#8a6a2f;
+  --crit:#b3261e;--crit-bg:#fbe9e7;--warn:#9a5b00;--warn-bg:#fdf0dc;--ok:#2e6b3a;--ok-bg:#e6f2e8;
+  --display:"Cormorant Garamond",Georgia,serif;--body:"Inter",system-ui,-apple-system,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151412;--surface:#1e1c1a;--fg:#ece8e1;--muted:#a39b90;--line:#34302b;--accent:#d2ae6a;
+  --crit:#f2a29b;--crit-bg:#3a1d1a;--warn:#f0c27a;--warn-bg:#382a14;--ok:#9fd3a8;--ok-bg:#1b2e1f;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151412;--surface:#1e1c1a;--fg:#ece8e1;--muted:#a39b90;--line:#34302b;--accent:#d2ae6a;
+  --crit:#f2a29b;--crit-bg:#3a1d1a;--warn:#f0c27a;--warn-bg:#382a14;--ok:#9fd3a8;--ok-bg:#1b2e1f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line);padding-bottom:24px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font:600 2.6rem/1.1 var(--display);margin:0;text-wrap:balance}
+h2{font:600 1.7rem/1.2 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font-size:1rem;margin:0;font-weight:600}
+p{margin:0;max-width:65ch}
+.meta{color:var(--muted);font-size:14px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.summary div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.summary b{display:block;font:600 1.8rem/1 var(--display);font-variant-numeric:tabular-nums}
+.summary span{font-size:13px;color:var(--muted)}
+.issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.issues li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.issues li>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.pill{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;align-self:start;white-space:nowrap}
+.crit{color:var(--crit);background:var(--crit-bg)}.warn{color:var(--warn);background:var(--warn-bg)}.ok{color:var(--ok);background:var(--ok-bg)}
+.fix{font-size:14px;color:var(--muted)}.fix strong{color:var(--fg);font-weight:600}
+code{font:13px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<main>
+<header>
+  <span class="eyebrow">Audit du site en ligne · 2 décembre 2026</span>
+  <h1>Audit adevenements.fr</h1>
+  <p class="meta">Site WordPress + Elementor hébergé chez IONOS. 22 pages du sitemap analysées, affichage vérifié sur mobile (375 px) et ordinateur.</p>
+</header>
+
+<section class="summary" aria-label="Résumé">
+  <div><b>7</b><span>problèmes critiques</span></div>
+  <div><b>17/22</b><span>pages sans meta description</span></div>
+  <div><b>157</b><span>requêtes sur l'accueil (2,7 Mo)</span></div>
+  <div><b>2</b><span>liens cassés sur l'accueil</span></div>
+</section>
+
+<section>
+<h2>Ce que voient les visiteurs</h2>
+<ul class="issues">
+  <li><span class="pill crit">Critique</span><div>
+    <h3>La section des prestations de l'accueil est invisible</h3>
+    <p>Sur mobile, un vide blanc d'environ 1 200 px suit le haut de page : les cartes Mariage, Professionnel et Particulier ne s'affichent pas. Sur ordinateur, les cartes Videobooth et Sonorisation restent grises. Aucun carrousel ne fonctionne.</p>
+    <p class="fix"><strong>Cause :</strong> Elementor est en 4.4.2 mais Elementor Pro est resté en 3.7.7 (2022). La console affiche <code>jQuery is not defined</code> et <code>elementorModules is not defined</code>. <strong>Correctif :</strong> mettre à jour Elementor Pro, puis vider le cache WP Rocket.</p>
+  </div></li>
+  <li><span class="pill crit">Critique</span><div>
+    <h3>La page photobooth est vide</h3>
+    <p><code>/location-photobooth-hauts-de-france</code> contient 8 mots : le titre « Photobooth », qui chevauche le menu, puis le pied de page. Elle est pourtant dans le sitemap ; le vrai contenu est sur <code>/photobooth</code>.</p>
+  </div></li>
+  <li><span class="pill crit">Critique</span><div>
+    <h3>Deux liens cassés sur l'accueil</h3>
+    <p><code>/particulier</code> et <code>/professionnel</code> renvoient une erreur 404.</p>
+  </div></li>
+  <li><span class="pill warn">Important</span><div>
+    <h3>Le menu fixe devient illisible au défilement</h3>
+    <p>Le menu passe en blanc, mais le logo et les icônes restent blancs et disparaissent ; le texte de la page se voit à travers.</p>
+    <p class="fix"><strong>Cause :</strong> réglage manquant dans myStickymenu (<code>Sticky Class does not exist</code>).</p>
+  </div></li>
+  <li><span class="pill warn">Important</span><div>
+    <h3>Le bouton « Prendre un RDV » masque du contenu sur mobile</h3>
+    <p>Il recouvre le bouton « Demander un devis » et le logo du pied de page.</p>
+  </div></li>
+</ul>
+</section>
+
+<section>
+<h2>Obligations légales</h2>
+<ul class="issues">
+  <li><span class="pill crit">Critique</span><div>
+    <h3>Pas de mentions légales ni de politique de confidentialité</h3>
+    <p><code>/mentions-legales</code> et <code>/politique-de-confidentialite</code> renvoient une erreur 404, et aucune page équivalente n'est liée. C'est obligatoire pour une entreprise en France.</p>
+  </div></li>
+  <li><span class="pill crit">Critique</span><div>
+    <h3>Google Analytics sans bandeau de consentement</h3>
+    <p>L'extension Site Kit charge le traceur <code>GT-NGJVTQ6H</code> et aucun bandeau cookies n'a été trouvé. La CNIL ne l'autorise pas.</p>
+  </div></li>
+</ul>
+</section>
+
+<section>
+<h2>Référencement (SEO)</h2>
+<ul class="issues">
+  <li><span class="pill warn">Important</span><div>
+    <h3>17 pages sur 22 sans meta description</h3>
+    <p>Dont DJ particulier, DJ événement professionnel, photobooth, contact et devis. Les titres sont aussi trop courts ou génériques : « Services », « Prestations », « Photobooth » et « Contact » en double.</p>
+  </div></li>
+  <li><span class="pill warn">Important</span><div>
+    <h3>Des pages en double se font concurrence</h3>
+    <p><code>/dj-soiree-entreprise-…</code> et <code>/dj-evenement-professionnel-…</code> ; <code>/dj-soiree-privee-…</code> et <code>/dj-particulier-…</code> ; <code>/photobooth</code> et <code>/location-photobooth-…</code> ; <code>/contact</code> et <code>/contact-2</code> ; <code>/prestations-dj-…</code> et <code>/services-evenementiels-dj-…</code>.</p>
+  </div></li>
+  <li><span class="pill warn">Important</span><div>
+    <h3>Des pages inutiles sont indexables</h3>
+    <p><code>/user</code> et <code>/elementor-hf/footer</code> affichent une copie de l'accueil. <code>/author/braylex</code> a une description en anglais générée par Ultimate Member.</p>
+  </div></li>
+  <li><span class="pill warn">Important</span><div>
+    <h3>Pas de données structurées LocalBusiness</h3>
+    <p>Seul un bloc « Organization » générique est présent, sans adresse ni zone desservie.</p>
+  </div></li>
+  <li><span class="pill warn">À corriger</span><div>
+    <h3>Titres H1 mal structurés</h3>
+    <p>Deux H1 sur <code>/contact</code>, <code>/dj-soiree-entreprise-…</code> et <code>/dj-soiree-privee-…</code> ; aucun H1 sur les catégories ; faute visible « PROFFESIONNEL ».</p>
+  </div></li>
+  <li><span class="pill warn">À corriger</span><div>
+    <h3>Images de partage et textes alternatifs</h3>
+    <p>L'image de partage des pages contact et devis est l'icône de chargement de WPForms ; sept pages n'en ont aucune. Le logo n'a pas de texte alternatif, sur toutes les pages.</p>
+  </div></li>
+  <li><span class="pill warn">À corriger</span><div>
+    <h3>Petit défaut dans robots.txt</h3>
+    <p>Un retour à la ligne manque : la règle <code>Disallow: */cache/ionos-performance/</code> est collée au commentaire Yoast et ignorée.</p>
+  </div></li>
+</ul>
+</section>
+
+<section>
+<h2>Performance</h2>
+<ul class="issues">
+  <li><span class="pill warn">Important</span><div>
+    <h3>Accueil trop lourd : 157 requêtes, 2,7 Mo</h3>
+    <p>72 feuilles de style et 50 scripts. Ultimate Member charge à lui seul une quarantaine de fichiers sur chaque page alors que le site n'a pas d'espace membre. Les extensions Twitter, YouTube et Instagram sont chargées sans flux affiché. Une feuille de style d'Elementor Pro est introuvable (<code>widget-mega-menu.min.css</code>, 404).</p>
+  </div></li>
+</ul>
+</section>
+
+<section>
+<h2>Ce qui va bien</h2>
+<ul class="issues">
+  <li><span class="pill ok">OK</span><div><p>HTTPS en place, redirections vers https fonctionnelles, serveur rapide (environ 0,2 s), téléphone et adresse cohérents partout, pas de défilement horizontal sur mobile, page DJ mariage correcte.</p></div></li>
+</ul>
+</section>
+
+<section class="note">
+<h2>Ordre conseillé</h2>
+<p>Le nouveau site en préparation règle presque tous ces points. Si sa mise en ligne n'est pas immédiate :</p>
+<ol>
+  <li>Mettre à jour Elementor Pro et vider le cache.</li>
+  <li>Ajouter les mentions légales et un bandeau cookies.</li>
+  <li>Corriger les deux liens cassés.</li>
+  <li>Masquer la page photobooth vide.</li>
+</ol>
+<p class="fix">À la migration, prévoir des redirections 301 pour les pages en double et le passage de <code>adevenements.fr</code> à <code>www.adevenements.fr</code>.</p>
+</section>
+
+<footer>Non vérifié : l'envoi des formulaires de contact et de devis (rien n'a été soumis) et les vrais temps de chargement Google (Core Web Vitals).</footer>
+</main>

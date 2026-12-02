@@ -71,8 +71,10 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet"></noscript>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--parchment:#d8cbb8;--linen:#bfb4a3;--stone:#b6ab9c;--walnut:#978e81;--espresso:#615b53;--onyx:#2c2c2c;--roast:#292622;--saffron:#d49653;
 --serif:'Cormorant Garamond',Georgia,serif;--sans:'Satoshi',ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.25,.46,.45,.94);--gut:clamp(16px,3vw,42px);--sec:clamp(72px,9vw,128px)}
@@ -467,13 +469,12 @@ document.addEventListener('click', e => !e.target.closest('.dd') && closeDd());
   const img = hero.querySelector('.hero__media img');
   const tl = gsap.timeline({ paused: true });
   if (img) {
-    tl.fromTo('.hero__media', { clipPath: 'inset(50% 50% 50% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' })
-      .fromTo(img, { scale: 1.35 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, '<.4');
+    tl.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.6, ease: 'expo.out' }); // photo visible from the first frame: no clip reveal (LCP)
   }
-  if ($('.wordmark .c').length) tl.from('.wordmark .c', { yPercent: 110, duration: 1.4, stagger: .045, ease: 'expo.out' }, img ? '-=1.6' : 0);
-  tl.from('[data-hero-fade]', { opacity: 0, y: 20, duration: 1.2, stagger: .12, ease: 'expo.out' }, img ? '-=1.1' : .1)
+  if ($('.wordmark .c').length) tl.from('.wordmark .c', { yPercent: 110, duration: 1, stagger: .03, ease: 'expo.out' }, 0);
+  tl.from('[data-hero-fade]', { opacity: 0, y: 20, duration: .8, stagger: .08, ease: 'expo.out' }, .1)
     .from(nav, { opacity: 0, y: -20, duration: 1, ease: 'expo.out' }, '<');
-  Promise.race([Promise.all([document.fonts.ready, img ? img.decode().catch(() => {}) : 0]), new Promise(r => setTimeout(r, 1500))]).then(() => tl.play());
+  tl.play(); // no wait for fonts or image decode: text and photo show at once
 
   // ---------- Hero on scroll ----------
   const heroST = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };

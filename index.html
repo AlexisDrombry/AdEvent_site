@@ -53,8 +53,10 @@
 <script>document.documentElement.classList.add('js')</script><!-- hidden-until-animated states only apply when JS runs -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet"></noscript>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --parchment:#d8cbb8; --linen:#bfb4a3; --stone:#b6ab9c; --walnut:#978e81;
@@ -69,6 +71,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--parchment);color:var(--onyx);font:500 14px/1.4 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.menu-open{overflow:hidden}
+picture{display:contents}
 img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.22) saturate(.85) brightness(.92)}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--onyx);color:var(--parchment)}
@@ -80,7 +83,7 @@ a{color:inherit;text-decoration:none}
 .h-lg{font-size:clamp(42px,4.8vw,69px);line-height:.9;letter-spacing:-.04em}
 .h-sm{font-size:clamp(34px,3.5vw,50px);line-height:.9;letter-spacing:-.03em}
 .cap{font:500 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:-.012em;color:var(--walnut)}
-.body-lg{font:500 clamp(18px,1.9vw,26px)/1.2 var(--sans);letter-spacing:-.006em;color:var(--espresso);max-width:30ch}
+.body-lg{font:400 clamp(17px,1.45vw,21px)/1.45 var(--sans);letter-spacing:0;color:var(--espresso);max-width:30ch}
 p{max-width:44ch;color:var(--espresso)}
 .line{display:block;overflow:hidden;padding-top:.12em;margin-top:-.12em;padding-bottom:.04em}
 .line>span{display:block}
@@ -481,7 +484,7 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
 <main id="top">
   <!-- HERO -->
   <section class="hero" aria-label="Accueil">
-    <div class="hero__media"><img fetchpriority="high" src="images/hero-soiree-guirlandes.jpg" width="2400" height="1600" srcset="images/hero-soiree-guirlandes-1200.jpg 1200w, images/hero-soiree-guirlandes.jpg 2400w" sizes="100vw" alt="Piste de danse sous des guirlandes lumineuses pendant une réception"></div>
+    <div class="hero__media"><picture><source media="(orientation: portrait)" type="image/webp" srcset="images/hero-soiree-guirlandes-portrait-720.webp 720w, images/hero-soiree-guirlandes-portrait.webp 1068w" sizes="100vw"><source type="image/webp" srcset="images/hero-soiree-guirlandes-1200.webp 1200w, images/hero-soiree-guirlandes-2400.webp 2400w" sizes="100vw"><img fetchpriority="high" src="images/hero-soiree-guirlandes.jpg" width="2400" height="1600" srcset="images/hero-soiree-guirlandes-1200.jpg 1200w, images/hero-soiree-guirlandes.jpg 2400w" sizes="100vw" alt="Piste de danse sous des guirlandes lumineuses pendant une réception"></picture></div>
     <div class="hero__shade"></div>
     <div class="hero__inner">
       <div class="hero__meta">
@@ -539,7 +542,7 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
       <article class="djcard">
         <div class="djcard__top"><span class="cap">02</span><span class="cap">Particulier</span></div>
         <h3 class="serif">DJ Événement privé</h3>
-        <figure class="djcard__img"><img loading="lazy" src="images/agence-soiree-privee.jpg" width="736" height="1104" alt="Table dressée en noir et or pour un anniversaire de 40 ans"></figure>
+        <figure class="djcard__img"><picture><source type="image/webp" srcset="images/agence-soiree-privee.webp"><img loading="lazy" src="images/agence-soiree-privee.jpg" width="736" height="1104" alt="Table dressée en noir et or pour un anniversaire de 40 ans"></picture></figure>
         <p>Anniversaires, baptêmes, communions, mariages civils en mairie, réceptions&nbsp;: une soirée qui vous ressemble.</p>
         <ul class="djcard__list"><li>Une playlist pensée pour vos invités, de toutes les générations</li><li>Son et lumière professionnels adaptés à votre salle</li><li>En option&nbsp;: photobooth, videobooth 360, blind test ou quiz</li></ul>
         <a class="link" href="/dj-particulier-hauts-de-france">Découvrir →</a>
@@ -684,13 +687,13 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
     <div class="why__stage">
       <span class="cap why__side">Une équipe passionnée</span>
       <div class="why__spin">
-        <ol class="why__wheel">
-          <li class="why__card" style="--i:0" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">01</span><h3 class="serif">DJ professionnels expérimentés</h3><p>Des DJ qui lisent la piste et font monter l'énergie au bon moment.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></li>
-          <li class="why__card" style="--i:1" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">02</span><h3 class="serif">Prestations sur mesure</h3><p>Playlist, déroulé et ambiance construits avec vous.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></li>
-          <li class="why__card" style="--i:2" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">03</span><h3 class="serif">Conseil personnalisé</h3><p>Un interlocuteur dédié, du premier appel au jour J.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></li>
-          <li class="why__card" style="--i:3" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">04</span><h3 class="serif">Une équipe réactive</h3><p>Passionnée, disponible et attentive à chaque détail.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></li>
-          <li class="why__card" style="--i:4" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">05</span><h3 class="serif">Matériel haut de gamme</h3><p>Son et lumière professionnels, à la hauteur de votre événement.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></li>
-        </ol>
+        <div class="why__wheel">
+          <div class="why__card" style="--i:0" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">01</span><h3 class="serif">DJ professionnels expérimentés</h3><p>Des DJ qui lisent la piste et font monter l'énergie au bon moment.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></div>
+          <div class="why__card" style="--i:1" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">02</span><h3 class="serif">Prestations sur mesure</h3><p>Playlist, déroulé et ambiance construits avec vous.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></div>
+          <div class="why__card" style="--i:2" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">03</span><h3 class="serif">Conseil personnalisé</h3><p>Un interlocuteur dédié, du premier appel au jour J.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></div>
+          <div class="why__card" style="--i:3" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">04</span><h3 class="serif">Une équipe réactive</h3><p>Passionnée, disponible et attentive à chaque détail.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></div>
+          <div class="why__card" style="--i:4" tabindex="0" role="button" aria-haspopup="dialog"><span class="cap">05</span><h3 class="serif">Matériel haut de gamme</h3><p>Son et lumière professionnels, à la hauteur de votre événement.</p><svg class="why__mark" viewBox="350 195 790 550" aria-hidden="true"><use href="#ad-mark"/></svg></div>
+        </div>
       </div>
       <span class="cap why__side">Un événement à votre image</span>
     </div>
@@ -945,21 +948,14 @@ if (reduce || !window.gsap || !window.ScrollTrigger) {
   gsap.set('.wordmark .c', { yPercent: 110 });
   gsap.set('[data-hero-fade]', { opacity: 0, y: 20 });
   gsap.set('.nav', { opacity: 0, y: -20 });
-  gsap.set(heroImg, { scale: 1.35 });
-  gsap.set('.hero__media', { clipPath: 'inset(50% 50% 50% 50%)' });
+  gsap.set(heroImg, { scale: 1.12 });
 
-  // Start as soon as fonts + hero image are ready, never wait more than 1.5s
-  Promise.race([
-    Promise.all([document.fonts.ready, heroImg.decode().catch(() => {})]),
-    new Promise(r => setTimeout(r, 1500))
-  ]).then(() => {
-    gsap.timeline()
-      .to('.hero__media', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' })
-      .to(heroImg, { scale: 1, duration: 2.4, ease: 'expo.out' }, '<.4')
-      .to('.wordmark .c', { yPercent: 0, duration: 1.4, stagger: .045, ease: 'expo.out' }, '-=1.6')
-      .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: .12, ease: 'expo.out' }, '-=1.1')
-      .to('.nav', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, '<');
-  });
+  // Starts at once, photo visible from the first frame (no clip reveal, no wait): keeps LCP low on mobile
+  gsap.timeline()
+    .to(heroImg, { scale: 1, duration: 1.6, ease: 'expo.out' })
+    .to('.wordmark .c', { yPercent: 0, duration: 1, stagger: .03, ease: 'expo.out' }, 0)
+    .to('[data-hero-fade]', { opacity: 1, y: 0, duration: .8, stagger: .08, ease: 'expo.out' }, .1)
+    .to('.nav', { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, '<');
 
   // ---------- Hero on scroll ----------
   const heroST = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };

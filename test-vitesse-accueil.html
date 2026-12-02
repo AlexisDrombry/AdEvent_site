@@ -1,0 +1,153 @@
+<title>Vitesse de l'accueil</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout : une colonne de lecture ; chiffres clés, puis mesures avec seuils Google, puis poids, puis correctifs */
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--fg:#1d1b19;--muted:#6b655e;--line:#e2ddd5;--accent:#8a6a2f;
+  --crit:#b3261e;--crit-bg:#fbe9e7;--warn:#9a5b00;--warn-bg:#fdf0dc;--ok:#2e6b3a;--ok-bg:#e6f2e8;
+  --c1:#8a6a2f;--c2:#4f6d8a;--c3:#7d8a4f;--c4:#a0584a;--c5:#9a948c;
+  --display:"Cormorant Garamond",Georgia,serif;--body:"Inter",system-ui,-apple-system,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151412;--surface:#1e1c1a;--fg:#ece8e1;--muted:#a39b90;--line:#34302b;--accent:#d2ae6a;
+  --crit:#f2a29b;--crit-bg:#3a1d1a;--warn:#f0c27a;--warn-bg:#382a14;--ok:#9fd3a8;--ok-bg:#1b2e1f;
+  --c1:#d2ae6a;--c2:#8fb0cf;--c3:#b7c47f;--c4:#e0917f;--c5:#6f6a63;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151412;--surface:#1e1c1a;--fg:#ece8e1;--muted:#a39b90;--line:#34302b;--accent:#d2ae6a;
+  --crit:#f2a29b;--crit-bg:#3a1d1a;--warn:#f0c27a;--warn-bg:#382a14;--ok:#9fd3a8;--ok-bg:#1b2e1f;
+  --c1:#d2ae6a;--c2:#8fb0cf;--c3:#b7c47f;--c4:#e0917f;--c5:#6f6a63;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line);padding-bottom:24px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font:600 2.6rem/1.1 var(--display);margin:0;text-wrap:balance}
+h2{font:600 1.7rem/1.2 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font-size:1rem;margin:0;font-weight:600}
+p{margin:0;max-width:65ch}
+.meta,.fix{color:var(--muted);font-size:14px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.summary div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.summary b{font:600 2rem/1 var(--display);font-variant-numeric:tabular-nums}
+.summary span{font-size:13px;color:var(--muted)}
+.score{font:600 2.6rem/1 var(--display)}
+.summary s{color:var(--muted);font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--muted);font-size:12px}
+.num{text-align:right;white-space:nowrap}
+.pill{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap;display:inline-block}
+.crit{color:var(--crit);background:var(--crit-bg)}.warn{color:var(--warn);background:var(--warn-bg)}.ok{color:var(--ok);background:var(--ok-bg)}
+.bar{display:flex;height:28px;border-radius:6px;overflow:hidden;gap:2px}
+.bar span{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;font-variant-numeric:tabular-nums}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.issues li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.issues li>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.issues .pill{align-self:start}
+.fix strong{color:var(--fg);font-weight:600}
+code{font:13px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+</style>
+
+<main>
+<header>
+  <span class="eyebrow">Test Google PageSpeed · 2 décembre 2026, 19 h 01</span>
+  <h1>Vitesse de l'accueil</h1>
+  <p class="meta">Page <code>https://adevenements.fr/</code>. Test Lighthouse 13.6 sur mobile (Moto G Power simulé, 4G lente) et sur ordinateur. Pas encore assez de visiteurs pour les données réelles de Chrome.</p>
+</header>
+
+<section class="summary" aria-label="Scores PageSpeed">
+  <div><b class="score" style="color:var(--warn)">60</b><span>Performances mobile</span></div>
+  <div><b class="score" style="color:var(--warn)">68</b><span>Performances ordinateur</span></div>
+  <div><b class="score" style="color:var(--ok)">95</b><span>Accessibilité</span></div>
+  <div><b class="score" style="color:var(--warn)">73</b><span>Bonnes pratiques</span></div>
+  <div><b class="score" style="color:var(--ok)">100</b><span>SEO</span></div>
+</section>
+
+<section>
+<h2>Mesures et seuils Google</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>Indicateur</th><th class="num">Mobile</th><th class="num">Ordinateur</th><th class="num">Bon si</th><th></th></tr></thead>
+  <tbody>
+    <tr><td>Premier affichage (FCP)</td><td class="num">4,1 s</td><td class="num">0,8 s</td><td class="num">&lt; 1,8 s</td><td><span class="pill crit">Lent sur mobile</span></td></tr>
+    <tr><td>Plus grand élément (LCP)<small>sur mobile : 30 ms de serveur, puis 4,5 s d'attente avant l'affichage</small></td><td class="num">4,1 s</td><td class="num">0,8 s</td><td class="num">&lt; 2,5 s</td><td><span class="pill crit">Lent sur mobile</span></td></tr>
+    <tr><td>Blocage du navigateur (TBT)</td><td class="num">390 ms</td><td class="num">610 ms</td><td class="num">&lt; 200 ms</td><td><span class="pill crit">Trop</span></td></tr>
+    <tr><td>Remplissage de l'écran (Speed Index)</td><td class="num">10,7 s</td><td class="num">2,7 s</td><td class="num">&lt; 3,4 s</td><td><span class="pill crit">Lent sur mobile</span></td></tr>
+    <tr><td>Décalage de mise en page (CLS)</td><td class="num">0</td><td class="num">0,002</td><td class="num">&lt; 0,1</td><td><span class="pill ok">Bon</span></td></tr>
+    <tr><td>Poids total de la page</td><td class="num" colspan="2">3 566 Kio</td><td class="num">&lt; 1 600 Kio</td><td><span class="pill crit">Trop</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="fix" style="margin-top:12px">Le serveur répond vite. Tout le retard vient de ce que le navigateur doit télécharger et exécuter avant de dessiner la page.</p>
+</section>
+
+<section>
+<h2>La vidéo YouTube pèse plus que tout le site</h2>
+<div class="bar" role="img" aria-label="YouTube 2 180 Kio, reste de la page 1 386 Kio">
+  <span style="flex:2180;background:var(--c4)"></span>
+  <span style="flex:1386;background:var(--c5)"></span>
+</div>
+<div class="legend">
+  <span><i style="background:var(--c4)"></i>YouTube · 2 180 Kio (61 %)</span>
+  <span><i style="background:var(--c5)"></i>Reste de la page · 1 386 Kio</span>
+</div>
+<p class="fix" style="margin-top:12px">La même vidéo (<code>ZGKPdYx73xI</code>) est intégrée deux fois, et chaque lecteur YouTube se charge en entier même si personne ne clique sur Lecture. Il apporte aussi 1,1 s de JavaScript et 1 277 Kio de code inutilisé.</p>
+</section>
+
+<section>
+<h2>Correctifs, par gain attendu</h2>
+<ul class="issues">
+  <li><span class="pill crit">Priorité 1</span><div>
+    <h3>Ne charger YouTube qu'au clic</h3>
+    <p>Gain : environ 2 Mo et plus d'une seconde de calcul sur mobile ; c'est aussi la principale cause du TBT.</p>
+    <p class="fix"><strong>Correctif :</strong> WP Rocket → Médias → cocher « Activer pour les iframes et vidéos » et « Remplacer l'iframe YouTube par une image d'aperçu ». Puis, dans Elementor, supprimer ou masquer proprement la vidéo en double.</p>
+  </div></li>
+  <li><span class="pill crit">Priorité 1</span><div>
+    <h3>Les fichiers CSS bloquent l'affichage</h3>
+    <p>Google estime le gain à 1,8 s. Le fichier introuvable <code>widget-mega-menu.min.css</code> bloque à lui seul 590 ms alors qu'il renvoie une erreur 404.</p>
+    <p class="fix"><strong>Correctif :</strong> Elementor → Outils → « Régénérer les fichiers et les données » ; WP Rocket → Optimisation des fichiers → « Supprimer le CSS inutilisé » (183 Kio à gagner) ; vider le cache. jQuery bloque aussi 980 ms : c'est le prix du correctif de l'accueil, on le garde.</p>
+  </div></li>
+  <li><span class="pill warn">Priorité 2</span><div>
+    <h3>Une animation d'apparition en haut de page</h3>
+    <p>Le bloc <code>afe80bb</code>, tout en haut de l'accueil, apparaît en fondu : il reste invisible tant que le JavaScript ne l'a pas lancé. Google signale trois animations de ce type.</p>
+    <p class="fix"><strong>Correctif :</strong> Elementor → ce bloc → Avancé → Effets de mouvement → Animation d'entrée : « Aucune ».</p>
+  </div></li>
+  <li><span class="pill warn">Priorité 3</span><div>
+    <h3>Images sans largeur ni hauteur, priorité mal placée</h3>
+    <p>Certaines images n'ont pas de dimensions déclarées. L'image marquée « haute priorité » est une photo du photobooth plus bas dans la page.</p>
+    <p class="fix"><strong>Correctif :</strong> WP Rocket → Médias → « Ajouter les dimensions manquantes des images » ; retirer <code>fetchpriority="high"</code> de <code>location-photobooth-IMG_2246-800.webp</code>.</p>
+  </div></li>
+  <li><span class="pill warn">Priorité 3</span><div>
+    <h3>Neuf familles de polices</h3>
+    <p>Cormorant Garamond, Raleway, trois polices Adobe, deux Font Awesome, les icônes Elementor et Swiper.</p>
+    <p class="fix"><strong>Correctif :</strong> garder deux polices de texte ; Elementor → Réglages → Fonctionnalités → « Chargement en ligne des icônes Font Awesome ».</p>
+  </div></li>
+</ul>
+</section>
+
+<section>
+<h2>Bonnes pratiques (73)</h2>
+<ul class="issues">
+  <li><span class="pill warn">À corriger</span><div>
+    <p>Quatre cookies tiers (YouTube et Google Analytics), toujours sans bandeau de consentement, et une erreur dans la console (le même fichier 404). Les autres points concernent des en-têtes de sécurité du serveur (HSTS, protection contre l'intégration du site dans une autre page), à régler chez IONOS ou au passage au nouveau site.</p>
+  </div></li>
+</ul>
+</section>
+
+<section>
+<h2>Ce qui va bien</h2>
+<ul class="issues">
+  <li><span class="pill ok">OK</span><div><p>SEO à 100, accessibilité à 95, aucun décalage de mise en page, serveur très rapide (30 ms). Sur ordinateur, la page s'affiche en 0,8 s.</p></div></li>
+</ul>
+</section>
+
+<footer>
+  <p>Rapport Google : <code>pagespeed.web.dev/analysis/https-adevenements-fr/xxrxvasuccnbbio4ehp9pd</code>. Un score PageSpeed varie de quelques points d'un test à l'autre : relancer le test après chaque série de correctifs.</p>
+</footer>
+</main>
