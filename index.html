@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" type="image/webp" media="(orientation: portrait)" imagesrcset="images/hero-soiree-guirlandes-portrait-720.webp 720w, images/hero-soiree-guirlandes-portrait.webp 1068w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(orientation: landscape)" imagesrcset="images/hero-soiree-guirlandes-1200.webp 1200w, images/hero-soiree-guirlandes-1600.webp 1600w, images/hero-soiree-guirlandes-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
 <title>AD Evenements | DJ et animation à Arras et Lille</title>
 <meta name="description" content="Agence DJ à Arras : mariages, événements privés et d'entreprise, blind test, photobooth et videobooth 360 dans les Hauts-de-France. Devis gratuit.">
 <link rel="canonical" href="https://www.adevenements.fr/">
@@ -82,8 +84,8 @@ a{color:inherit;text-decoration:none}
 .display{font-size:clamp(52px,8vw,115px);line-height:.8;letter-spacing:-.04em}
 .h-lg{font-size:clamp(42px,4.8vw,69px);line-height:.9;letter-spacing:-.04em}
 .h-sm{font-size:clamp(34px,3.5vw,50px);line-height:.9;letter-spacing:-.03em}
-.cap{font:500 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:-.012em;color:var(--walnut)}
-.body-lg{font:400 clamp(17px,1.45vw,21px)/1.45 var(--sans);letter-spacing:0;color:var(--espresso);max-width:30ch}
+.cap{font:500 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:-.012em;color:var(--onyx)}
+.body-lg{font:400 clamp(17px,1.45vw,21px)/1.45 var(--sans);letter-spacing:0;color:var(--onyx);max-width:30ch}
 p{max-width:44ch;color:var(--espresso)}
 .line{display:block;overflow:hidden;padding-top:.12em;margin-top:-.12em;padding-bottom:.04em}
 .line>span{display:block}
@@ -172,8 +174,8 @@ html:not(.js) .dd:focus-within .dd__menu{opacity:1;visibility:visible;translate:
 .hero__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(41,38,34,.7) 0%,rgba(41,38,34,0) 65%),linear-gradient(180deg,rgba(41,38,34,.55) 0%,rgba(41,38,34,.35) 40%,rgba(41,38,34,.88) 100%)} /* darker on the left, where the title sits over bright string lights */
 .hero__inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gut) clamp(24px,4vw,42px)}
 .hero__meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:clamp(16px,2vw,28px)}
-.hero__tag{font-family:var(--serif);font-weight:500;text-transform:uppercase;font-size:clamp(28px,3.4vw,50px);line-height:1.05;letter-spacing:0;max-width:24ch;text-shadow:0 2px 18px rgba(41,38,34,.65)}
-.hero__sub{color:var(--parchment);font-size:15px;margin-top:16px;max-width:44ch}
+.hero__tag{font-family:var(--serif);font-weight:500;text-transform:uppercase;font-size:clamp(28px,3.4vw,50px);line-height:1.05;letter-spacing:0;max-width:13em;text-shadow:0 2px 18px rgba(41,38,34,.65)}
+.hero__sub{color:var(--parchment);font-size:15px;margin-top:16px;max-width:21rem}
 .hero__meta .btn{flex-shrink:0}
 .hero__proof{color:var(--parchment);margin-top:14px;opacity:.85}
 .hero__ctas{display:flex;gap:12px;flex-wrap:wrap}
@@ -196,7 +198,7 @@ html:not(.js) .dd:focus-within .dd__menu{opacity:1;visibility:visible;translate:
 
 /* services horizontal */
 /* DJ stage: the photo stays put, cards scroll over it */
-.djstage{position:relative;z-index:1;background:var(--parchment);color:var(--parchment)} /* parchment shows as a frame while the photo panel opens */
+.djstage{position:relative;z-index:1;background:var(--roast);color:var(--parchment)}
 .djstage__bg{position:sticky;top:0;height:100svh;overflow:hidden}
 .djstage__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.4) saturate(.75) brightness(.62)}
 .djstage__video:not(:first-child){opacity:0} /* JS fades them in with the scroll */
@@ -206,9 +208,8 @@ html:not(.js) .dd:focus-within .dd__menu{opacity:1;visibility:visible;translate:
 .djstage__head .cap{color:var(--parchment);opacity:.75}
 .djstage__head p{max-width:40ch;font-size:16px;color:var(--parchment);opacity:.9}
 .djstage__cards{display:flex;flex-direction:column;gap:clamp(24px,4vh,48px);padding:72svh 0 18svh}
-.djcard{width:min(100%,460px);margin-left:auto;min-height:66svh;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2vw,28px);border:1px solid rgba(216,203,184,.3);background:rgba(41,38,34,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .6s var(--ease),border-color .6s var(--ease)}
-.js .djcard{opacity:.42}
-.js .djcard.is-active{opacity:1;border-color:rgba(216,203,184,.6)}
+.djcard{width:min(100%,460px);margin-left:auto;min-height:66svh;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2vw,28px);border:1px solid rgba(216,203,184,.3);background:rgba(41,38,34,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .6s var(--ease)}
+.js .djcard.is-active{border-color:rgba(216,203,184,.6)}
 .djcard__top{display:flex;justify-content:space-between;border-bottom:1px solid rgba(216,203,184,.3);padding-bottom:12px}
 .djcard__top .cap{color:var(--parchment);opacity:.75}
 .djcard h3{font-size:clamp(32px,3vw,46px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
@@ -270,7 +271,6 @@ html:not(.js) .offer__plus{display:none}
 .steps__list li{border-top:1px solid var(--espresso);padding-top:16px;display:flex;flex-direction:column;gap:12px}
 .steps__list h3{font-size:clamp(28px,2.6vw,40px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
 .steps__list p{font-size:15px;max-width:36ch}
-.steps .cap{color:var(--espresso)}
 .steps__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(32px,4vw,56px)}
 
 /* strengths */
@@ -285,13 +285,13 @@ html:not(.js) .offer__plus{display:none}
 .why__wheel{list-style:none;position:relative;width:100%;height:100%}
 /* each card hangs from the centre by one corner, 72deg apart: five overlapping cards make the pinwheel */
 .why__card{--c:var(--onyx);--t:var(--parchment);position:absolute;left:50%;top:50%;width:46%;aspect-ratio:4/5;transform-origin:0 0;transform:rotate(calc(var(--i) * 72deg * var(--open,1))) translate(-18%,-6%);background:var(--c);color:var(--t);border-radius:4px;padding:6% 7%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6%;box-shadow:0 24px 48px -18px rgba(41,38,34,.45)}
-.why__card:nth-child(2){--c:var(--walnut)}
+.why__card:nth-child(2){--c:var(--walnut);--t:var(--roast)}
 .why__card:nth-child(3){--c:#c9a27a;--t:var(--roast)}
 .why__card:nth-child(4){--c:var(--stone);--t:var(--roast)}
-.why__card:nth-child(5){--c:var(--espresso)}
-.why__card .cap{color:inherit;opacity:.7}
+.why__card:nth-child(5){--c:#514b43}
+.why__card .cap{color:inherit}
 .why__card h3{font-size:calc(var(--w) * .052);line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
-.why__card p{font-size:calc(var(--w) * .024);line-height:1.35;color:inherit;opacity:.85;max-width:none}
+.why__card p{font-size:calc(var(--w) * .024);line-height:1.35;color:inherit;max-width:none}
 .why__mark{width:18%;margin-top:auto;align-self:flex-end;fill:currentColor;opacity:.6}
 .why__card{cursor:pointer}
 .why__card:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
@@ -301,7 +301,7 @@ html:not(.js) .offer__plus{display:none}
 .why__dialog[open]{display:flex;flex-direction:column;gap:20px;animation:why-pop .7s cubic-bezier(.16,1,.3,1)} /* CSS, not GSAP: GSAP re-parents an unmeasured fixed element, which drops the dialog out of the top layer */
 @keyframes why-pop{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
 .why__dialog::backdrop{background:rgba(41,38,34,.55);backdrop-filter:blur(4px)}
-.why__dialog .cap{color:inherit;opacity:.7}
+.why__dialog .cap{color:inherit}
 .why__dialog h3{font-size:clamp(34px,6vw,50px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
 .why__dialog p{font-size:17px;line-height:1.45;color:inherit;opacity:.9;max-width:none}
 .why__nav{margin-top:auto;display:flex;align-items:center;gap:12px}
@@ -316,7 +316,6 @@ html:not(.js) .offer__plus{display:none}
 
 /* clients */
 .clients{background:var(--linen);--line:rgba(97,91,83,.3)} /* linen sets it apart from the parchment "Pourquoi nous choisir" */
-.clients .cap{color:var(--espresso)}
 .clients .sec-head{margin-bottom:clamp(36px,5vw,72px)}
 .clients__cta{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;margin-top:clamp(32px,4vw,56px)}
 .logos{margin:0 calc(var(--gut) * -1);overflow:hidden;border-block:1px solid var(--line);padding:clamp(28px,4vw,52px) 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -408,7 +407,7 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
   .djstage__inner{grid-template-columns:1fr;gap:0}
   .djstage__head{position:static;height:auto;padding-top:var(--sec)}
   .djstage__cards{padding:40px 0 var(--sec)}
-  .djcard{width:100%;margin-left:0;min-height:56svh}
+  .djcard{width:100%;margin-left:0;min-height:56svh;-webkit-backdrop-filter:none;backdrop-filter:none}
   .audience__group{grid-template-columns:1fr}
   .wordmark{font-size:calc((100vw - 2 * var(--gut)) / 9.4)}
   .cta__inner{grid-template-columns:1fr}
@@ -484,12 +483,12 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
 <main id="top">
   <!-- HERO -->
   <section class="hero" aria-label="Accueil">
-    <div class="hero__media"><picture><source media="(orientation: portrait)" type="image/webp" srcset="images/hero-soiree-guirlandes-portrait-720.webp 720w, images/hero-soiree-guirlandes-portrait.webp 1068w" sizes="100vw"><source type="image/webp" srcset="images/hero-soiree-guirlandes-1200.webp 1200w, images/hero-soiree-guirlandes-2400.webp 2400w" sizes="100vw"><img fetchpriority="high" src="images/hero-soiree-guirlandes.jpg" width="2400" height="1600" srcset="images/hero-soiree-guirlandes-1200.jpg 1200w, images/hero-soiree-guirlandes.jpg 2400w" sizes="100vw" alt="Piste de danse sous des guirlandes lumineuses pendant une réception"></picture></div>
+    <div class="hero__media"><picture><source media="(orientation: portrait)" type="image/webp" srcset="images/hero-soiree-guirlandes-portrait-720.webp 720w, images/hero-soiree-guirlandes-portrait.webp 1068w" sizes="100vw"><source type="image/webp" srcset="images/hero-soiree-guirlandes-1200.webp 1200w, images/hero-soiree-guirlandes-1600.webp 1600w, images/hero-soiree-guirlandes-2400.webp 2400w" sizes="100vw"><img fetchpriority="high" src="images/hero-soiree-guirlandes.jpg" width="2400" height="1600" srcset="images/hero-soiree-guirlandes-1200.jpg 1200w, images/hero-soiree-guirlandes.jpg 2400w" sizes="100vw" alt="Piste de danse sous des guirlandes lumineuses pendant une réception"></picture></div>
     <div class="hero__shade"></div>
     <div class="hero__inner">
       <div class="hero__meta">
         <div>
-          <h1 class="hero__tag" data-hero-fade>Agence DJ et animations à Arras, Lille et dans les Hauts-de-France</h1>
+          <h1 class="hero__tag">Agence DJ et animations à Arras, Lille et dans les Hauts-de-France</h1>
           <p class="hero__sub" data-hero-fade>Mariages, événements privés et d'entreprise&nbsp;: nos DJ font vivre votre soirée, avec blind test, photobooth ou videobooth 360 en complément.</p>
           <p class="hero__proof cap" data-hero-fade><span aria-hidden="true">★★★★★</span> 5,0/5 sur Google et Mariages.net · Wedding Awards 2026</p>
         </div>
@@ -513,15 +512,9 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
   <section class="djstage" id="prestations" aria-labelledby="prestations-title">
     <div class="djstage__bg">
       <!-- one video per card, crossfaded with the scroll. Pexels free licence: 32009248 (Orhan Pergel), 6396219 (Pavel Danilyuk), 6396220 (Pavel Danilyuk) -->
-      <video class="djstage__video" muted loop playsinline preload="none" poster="images/danse-guirlandes-mariage-poster.jpg" aria-hidden="true">
-        <source src="videos/danse-guirlandes-mariage.mp4" type="video/mp4">
-      </video>
-      <video class="djstage__video" muted loop playsinline preload="none" poster="images/soiree-privee-cierges-poster.jpg" aria-hidden="true">
-        <source src="videos/soiree-privee-cierges.mp4" type="video/mp4">
-      </video>
-      <video class="djstage__video" muted loop playsinline preload="none" poster="images/soiree-entreprise-toast-poster.jpg" aria-hidden="true">
-        <source src="videos/soiree-entreprise-toast.mp4" type="video/mp4">
-      </video>
+      <video class="djstage__video" muted loop playsinline preload="none" poster="images/danse-guirlandes-mariage-poster.webp" data-src="videos/danse-guirlandes-mariage.mp4" aria-hidden="true"></video>
+      <video class="djstage__video" muted loop playsinline preload="none" data-poster="images/soiree-privee-cierges-poster.webp" data-src="videos/soiree-privee-cierges.mp4" aria-hidden="true"></video>
+      <video class="djstage__video" muted loop playsinline preload="none" data-poster="images/soiree-entreprise-toast-poster.webp" data-src="videos/soiree-entreprise-toast.mp4" aria-hidden="true"></video>
     </div>
     <div class="djstage__inner">
       <div class="djstage__head">
@@ -534,10 +527,10 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
       <article class="djcard">
         <div class="djcard__top"><span class="cap">01</span><span class="cap">Mariage</span></div>
         <h3 class="serif">DJ Mariage</h3>
-        <figure class="djcard__img"><img loading="lazy" src="images/agence-dj-mariage-arras.jpg" width="1600" height="1066" srcset="images/agence-dj-mariage-arras-900.jpg 900w, images/agence-dj-mariage-arras.jpg 1600w" sizes="(max-width:960px) 92vw, 420px" alt="DJ AD Evenements aux platines lors d'un mariage à Arras"></figure>
+        <figure class="djcard__img"><img loading="lazy" src="images/agence-dj-mariage-arras.webp" width="1600" height="1066" srcset="images/agence-dj-mariage-arras-900.webp 900w, images/agence-dj-mariage-arras.webp 1400w" sizes="(max-width:960px) 92vw, 420px" alt="DJ AD Evenements aux platines lors d'un mariage à Arras"></figure>
         <p>Cérémonie laïque, vin d'honneur, entrée des mariés, ouverture de bal, soirée&nbsp;: nous coordonnons chaque temps fort de votre journée.</p>
         <ul class="djcard__list"><li>Playlist, déroulé et ambiance construits avec vous</li><li>Coordination avec vos prestataires&nbsp;: traiteur, photographe, musiciens</li><li>Son et lumière professionnels, installés et réglés pour votre lieu</li></ul>
-        <a class="link" href="/dj-mariage-hauts-de-france">Découvrir →</a>
+        <a class="link" href="/dj-mariage-hauts-de-france">Découvrir le DJ mariage →</a>
       </article>
       <article class="djcard">
         <div class="djcard__top"><span class="cap">02</span><span class="cap">Particulier</span></div>
@@ -545,15 +538,15 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
         <figure class="djcard__img"><picture><source type="image/webp" srcset="images/agence-soiree-privee.webp"><img loading="lazy" src="images/agence-soiree-privee.jpg" width="736" height="1104" alt="Table dressée en noir et or pour un anniversaire de 40 ans"></picture></figure>
         <p>Anniversaires, baptêmes, communions, mariages civils en mairie, réceptions&nbsp;: une soirée qui vous ressemble.</p>
         <ul class="djcard__list"><li>Une playlist pensée pour vos invités, de toutes les générations</li><li>Son et lumière professionnels adaptés à votre salle</li><li>En option&nbsp;: photobooth, videobooth 360, blind test ou quiz</li></ul>
-        <a class="link" href="/dj-particulier-hauts-de-france">Découvrir →</a>
+        <a class="link" href="/dj-particulier-hauts-de-france">Découvrir le DJ pour soirées privées →</a>
       </article>
       <article class="djcard">
         <div class="djcard__top"><span class="cap">03</span><span class="cap">Entreprise</span></div>
         <h3 class="serif">DJ Événement d'entreprise</h3>
-        <figure class="djcard__img"><img loading="lazy" src="images/agence-entreprise.jpg" width="1400" height="1050" srcset="images/agence-entreprise-800.jpg 800w, images/agence-entreprise.jpg 1400w" sizes="(max-width:960px) 92vw, 420px" alt="DJ AD Evenements en soirée d'entreprise sur un rooftop parisien"></figure>
+        <figure class="djcard__img"><img loading="lazy" src="images/agence-entreprise.webp" width="1400" height="1050" srcset="images/agence-entreprise-900.webp 900w, images/agence-entreprise.webp 1400w" sizes="(max-width:960px) 92vw, 420px" alt="DJ AD Evenements en soirée d'entreprise sur un rooftop parisien"></figure>
         <p>Séminaires, galas, soirées de fin d'année, lancements de produit&nbsp;: une ambiance maîtrisée, à l'image de votre marque.</p>
         <ul class="djcard__list"><li>Sonorisation des discours et des temps forts de la soirée</li><li>Une ambiance à l'image de votre marque</li><li>Animations d'équipe&nbsp;: blind test et quiz interactifs</li></ul>
-        <a class="link" href="/dj-evenement-professionnel-hauts-de-france">Découvrir →</a>
+        <a class="link" href="/dj-evenement-professionnel-hauts-de-france">Découvrir le DJ pour entreprises →</a>
       </article>
       </div>
     </div>
@@ -568,7 +561,7 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
     <p class="extras__intro body-lg">En supplément du DJ, nous mettons à disposition un photobooth ou un videobooth 360, et nous animons votre événement avec un blind test ou un quiz personnalisés et interactifs.</p>
     <div class="offers" id="location">
       <article class="offer is-active">
-        <img loading="lazy" src="images/location-photobooth-arras.jpg" width="1400" height="1050" srcset="images/location-photobooth-arras-900.jpg 900w, images/location-photobooth-arras.jpg 1400w" sizes="(max-width:960px) 92vw, 55vw" alt="Borne photobooth en bois installée pour une réception">
+        <img loading="lazy" src="images/location-photobooth-arras.webp" width="1400" height="1050" srcset="images/location-photobooth-arras-900.webp 900w, images/location-photobooth-arras.webp 1400w" sizes="(max-width:960px) 92vw, 55vw" alt="Borne photobooth en bois installée pour une réception">
         <div class="offer__body">
           <div class="offer__top"><span class="cap offer__num">04</span><span class="cap">Location</span></div>
           <div>
@@ -576,14 +569,14 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
             <div class="offer__more"><div>
               <p>Borne photo en bois personnalisée à vos couleurs, avec tirages instantanés.</p>
               <ul class="offer__tags"><li>À vos couleurs</li><li>Tirages instantanés</li><li>Livraison, installation et reprise</li></ul>
-              <a class="link" href="/location-photobooth-hauts-de-france">Découvrir →</a>
+              <a class="link" href="/location-photobooth-hauts-de-france">Découvrir le photobooth →</a>
             </div></div>
           </div>
         </div>
         <span class="offer__plus" aria-hidden="true"></span>
       </article>
       <article class="offer">
-        <img loading="lazy" src="images/location-videobooth-360-hauts-de-france.jpg" width="1400" height="1867" srcset="images/location-videobooth-360-hauts-de-france-900.jpg 900w, images/location-videobooth-360-hauts-de-france.jpg 1400w" sizes="(max-width:960px) 92vw, 55vw" alt="Invités qui dansent sur la plateforme lumineuse du videobooth 360 pendant une soirée">
+        <img loading="lazy" src="images/location-videobooth-360-hauts-de-france.webp" width="1400" height="1867" srcset="images/location-videobooth-360-hauts-de-france-900.webp 900w, images/location-videobooth-360-hauts-de-france.webp 1200w" sizes="(max-width:960px) 92vw, 55vw" alt="Invités qui dansent sur la plateforme lumineuse du videobooth 360 pendant une soirée">
         <div class="offer__body">
           <div class="offer__top"><span class="cap offer__num">05</span><span class="cap">Location</span></div>
           <div>
@@ -591,14 +584,14 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
             <div class="offer__more"><div>
               <p>Une plateforme où vos invités prennent la pose pendant que la caméra tourne autour d'eux.</p>
               <ul class="offer__tags"><li>Caméra à 360°</li><li>Vidéos au ralenti</li><li>À partager</li></ul>
-              <a class="link" href="/location-videobooth-360-hauts-de-france">Découvrir →</a>
+              <a class="link" href="/location-videobooth-360-hauts-de-france">Découvrir le videobooth 360 →</a>
             </div></div>
           </div>
         </div>
         <span class="offer__plus" aria-hidden="true"></span>
       </article>
       <article class="offer">
-        <img loading="lazy" src="images/animation-blind-test-quiz-interactif.jpg" width="1400" height="1867" srcset="images/animation-blind-test-quiz-interactif-900.jpg 900w, images/animation-blind-test-quiz-interactif.jpg 1400w" sizes="(max-width:960px) 92vw, 55vw" alt="Animateur qui présente un quiz interactif projeté sur grand écran devant les participants">
+        <img loading="lazy" src="images/animation-blind-test-quiz-interactif.webp" width="1400" height="1867" srcset="images/animation-blind-test-quiz-interactif-900.webp 900w, images/animation-blind-test-quiz-interactif.webp 1200w" sizes="(max-width:960px) 92vw, 55vw" alt="Animateur qui présente un quiz interactif projeté sur grand écran devant les participants">
         <div class="offer__body">
           <div class="offer__top"><span class="cap offer__num">06</span><span class="cap">Animation</span></div>
           <div>
@@ -606,7 +599,7 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
             <div class="offer__more"><div>
               <p>Blind test ou quiz, tous deux personnalisés selon votre événement et interactifs&nbsp;: vos invités jouent ensemble du début à la fin.</p>
               <ul class="offer__tags"><li>Personnalisé</li><li>Interactif</li><li>Formules selon le nombre de manches</li></ul>
-              <a class="link" href="/animation-blind-test-quiz-hauts-de-france">Découvrir →</a>
+              <a class="link" href="/animation-blind-test-quiz-hauts-de-france">Découvrir le blind test et le quiz →</a>
             </div></div>
           </div>
         </div>
@@ -659,17 +652,17 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
   <!-- logos only; --s scales each mark so their visual weight matches. --white: logo file is white, stays tinted on hover -->
   <div class="logos" data-logos>
     <ul class="logos__track">
-      <li style="--s:1.25"><img src="images/logos/versailles.svg" width="290" height="74" alt="Château de Versailles" class="logo--white"></li>
-      <li style="--s:1.1"><img src="images/logos/redbull.svg" width="607" height="147" alt="Red Bull"></li>
-      <li style="--s:1.3"><img src="images/logos/carlton.png" width="500" height="182" alt="Carlton Cannes"></li>
-      <li style="--s:.55"><img src="images/logos/bulgari.svg" width="3000" height="330" alt="Bulgari"></li>
-      <li style="--s:1.15"><img src="images/logos/cocacola.svg" width="615" height="193" alt="Coca-Cola"></li>
-      <li style="--s:.75"><img src="images/logos/clubmed.svg" width="1024" height="200" alt="Club Med"></li>
-      <li style="--s:.45"><img src="images/logos/porsche.svg" width="1800" height="120" alt="Porsche"></li>
-      <li style="--s:1.4"><img src="images/logos/onstage.png" width="722" height="464" alt="On Stage Audiovisuel"></li>
-      <li style="--s:1.5"><img src="images/logos/oneevents.png" width="389" height="219" alt="One Events Live"></li>
-      <li style="--s:1.4"><img src="images/logos/fairway.svg" width="410" height="114" alt="Hôtel Le Fairway" class="logo--white"></li>
-      <li style="--s:1.7"><img src="images/logos/valjoly.png" width="800" height="616" alt="Base nautique du ValJoly" class="logo--white"></li>
+      <li style="--s:1.25"><img loading="lazy" decoding="async" src="images/logos/versailles.svg" width="290" height="74" alt="Château de Versailles" class="logo--white"></li>
+      <li style="--s:1.1"><img loading="lazy" decoding="async" src="images/logos/redbull.svg" width="607" height="147" alt="Red Bull"></li>
+      <li style="--s:1.3"><img loading="lazy" decoding="async" src="images/logos/carlton.png" width="500" height="182" alt="Carlton Cannes"></li>
+      <li style="--s:.55"><img loading="lazy" decoding="async" src="images/logos/bulgari.svg" width="3000" height="330" alt="Bulgari"></li>
+      <li style="--s:1.15"><img loading="lazy" decoding="async" src="images/logos/cocacola.svg" width="615" height="193" alt="Coca-Cola"></li>
+      <li style="--s:.75"><img loading="lazy" decoding="async" src="images/logos/clubmed.svg" width="1024" height="200" alt="Club Med"></li>
+      <li style="--s:.45"><img loading="lazy" decoding="async" src="images/logos/porsche.svg" width="1800" height="120" alt="Porsche"></li>
+      <li style="--s:1.4"><img loading="lazy" decoding="async" src="images/logos/onstage.png" width="722" height="464" alt="On Stage Audiovisuel"></li>
+      <li style="--s:1.5"><img loading="lazy" decoding="async" src="images/logos/oneevents.png" width="389" height="219" alt="One Events Live"></li>
+      <li style="--s:1.4"><img loading="lazy" decoding="async" src="images/logos/fairway.svg" width="410" height="114" alt="Hôtel Le Fairway" class="logo--white"></li>
+      <li style="--s:1.7"><img loading="lazy" decoding="async" src="images/logos/valjoly.png" width="800" height="616" alt="Base nautique du ValJoly" class="logo--white"></li>
     </ul>
   </div>
   <div class="clients__cta" data-fade>
@@ -732,7 +725,7 @@ html,body{overflow-x:clip} /* hidden on body alone lets iOS widen the layout vie
 
   <!-- CONTACT + DEVIS -->
   <section class="cta" id="contact">
-    <div class="cta__media"><img loading="lazy" data-speed="15" src="images/contact-salle-reception.jpg" width="1800" height="1200" srcset="images/contact-salle-reception-1200.jpg 1200w, images/contact-salle-reception.jpg 1800w" sizes="100vw" alt=""></div>
+    <div class="cta__media"><img loading="lazy" data-speed="15" src="images/contact-salle-reception.webp" width="1800" height="1200" srcset="images/contact-salle-reception-900.webp 900w, images/contact-salle-reception.webp 1400w" sizes="100vw" alt=""></div>
     <div class="cta__inner">
       <div class="cta__lead">
         <span class="cap" style="color:var(--parchment)">(07) Contact &amp; devis</span>
@@ -884,13 +877,22 @@ if (stage) {
       if (i) v.style.opacity = op[i];
       if (reduce) return; // reduced motion: posters only, still crossfaded
       const shown = near && op[i] > 0 && !(op[i + 1] >= 1); // fully covered by the next one: pause
-      if (shown && v.paused) v.play().catch(() => {});
+      if (shown && v.paused) {
+        if (!v.hasAttribute('src')) v.src = v.dataset.src;
+        v.play().catch(() => {});
+      }
       else if (!shown && !v.paused) v.pause();
     });
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+  addEventListener('scroll', () => { if (near && !ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
   addEventListener('resize', update);
-  new IntersectionObserver(([e]) => { near = e.isIntersecting; update(); }, { rootMargin: '200px 0px' }).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    if (near) vids.forEach(video => {
+      if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster;
+    });
+    update();
+  }, { rootMargin: '0px 0px -15% 0px' }).observe(stage);
 }
 
 // Extras: the panel you point at, tap or tab into opens; the others fold to their title
@@ -946,16 +948,21 @@ if (reduce || !window.gsap || !window.ScrollTrigger) {
   // ---------- Intro ----------
   const heroImg = document.querySelector('.hero__media img');
   gsap.set('.wordmark .c', { yPercent: 110 });
-  gsap.set('[data-hero-fade]', { opacity: 0, y: 20 });
-  gsap.set('.nav', { opacity: 0, y: -20 });
+  const desktopIntro = matchMedia('(min-width: 961px)').matches;
+  if (desktopIntro) {
+    gsap.set('[data-hero-fade]', { opacity: 0, y: 20 });
+    gsap.set('.nav', { opacity: 0, y: -20 });
+  }
   gsap.set(heroImg, { scale: 1.12 });
 
   // Starts at once, photo visible from the first frame (no clip reveal, no wait): keeps LCP low on mobile
-  gsap.timeline()
+  const intro = gsap.timeline()
     .to(heroImg, { scale: 1, duration: 1.6, ease: 'expo.out' })
-    .to('.wordmark .c', { yPercent: 0, duration: 1, stagger: .03, ease: 'expo.out' }, 0)
-    .to('[data-hero-fade]', { opacity: 1, y: 0, duration: .8, stagger: .08, ease: 'expo.out' }, .1)
-    .to('.nav', { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, '<');
+    .to('.wordmark .c', { yPercent: 0, duration: 1, stagger: .03, ease: 'expo.out' }, 0);
+  if (desktopIntro) {
+    intro.to('[data-hero-fade]', { opacity: 1, y: 0, duration: .8, stagger: .08, ease: 'expo.out' }, .1)
+      .to('.nav', { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, '<');
+  }
 
   // ---------- Hero on scroll ----------
   const heroST = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
